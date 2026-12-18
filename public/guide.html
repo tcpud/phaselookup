@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Guide | Tahoe Cedars Project | Tahoe City Public Utility District</title>
+<style>
+  /*
+   * Built for an ArcGIS Hub Iframe card. The Hub card has one fixed height,
+   * so the address form and the result take turns in the same space.
+   * Colors: change these to match the Hub site theme.
+   */
+  :root {
+    --accent: #0378C6;        /* Hub page blue (from the relocation FAQ bars); 4.6:1 on white */
+    --accent-dark: #025A94;
+    --ink: #1F2A33;
+    --muted: #4A5560;
+    --line: #C9D1D8;
+    --bg: #FFFFFF;
+    --tint: #F2F6F9;
+    --ok: #2E6B30;            /* not required */
+    --warn: #8A5A14;          /* not confirmed */
+    --error: #A23E2E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    color: var(--ink);
+    font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem; line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .guide { max-width: 980px; margin: 0 auto; padding: 8px 8px 12px; }
+  a { color: var(--accent-dark); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 6px; font-weight: 700; }
+  .intro { color: var(--muted); margin: 0 0 16px; max-width: 62ch; }
+
+  /* Address field */
+  label.field-label { display: block; font-weight: 700; margin-bottom: 2px; }
+  .field-hint { font-size: 0.875rem; color: var(--muted); margin: 0 0 8px; }
+  .field-error { color: var(--error); font-weight: 700; margin: 0 0 8px; }
+  .field-error::before { content: "Error: "; }
+  .field-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
+  .field { position: relative; flex: 1 1 260px; min-width: 0; }
+  input[type="text"] {
+    width: 100%; font: inherit; font-size: 1.0625rem; padding: 11px 12px; min-height: 48px;
+    border: 2px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--ink);
+  }
+  input[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+  ul.suggest {
+    list-style: none; margin: 4px 0 0; padding: 4px 0;
+    position: absolute; left: 0; right: 0; z-index: 5;
+    background: var(--bg); border: 1px solid var(--muted); border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    max-height: 264px; overflow-y: auto;
+  }
+  ul.suggest[hidden] { display: none; }
+  ul.suggest li { padding: 9px 12px; cursor: pointer; }
+  ul.suggest li:hover { background: var(--tint); }
+  ul.suggest li[aria-selected="true"] { background: var(--accent-dark); color: #fff; }
+
+  .btn {
+    font: inherit; font-weight: 700; min-height: 48px; padding: 10px 18px; cursor: pointer;
+    background: var(--accent-dark); color: #fff; border: 2px solid var(--accent-dark); border-radius: 6px;
+  }
+  .btn:hover { background: #01426D; border-color: #01426D; }
+  .btn-secondary { background: var(--bg); color: var(--accent-dark); }
+  .btn-secondary:hover { background: var(--tint); color: #01426D; }
+
+  /* States under the form */
+  #guide-result:empty { display: none; }
+  #guide-start + #guide-result { margin-top: 16px; }
+  .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 0; }
+  .spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+  /* Result */
+  .result { border: 1px solid var(--line); border-top-width: 6px; border-radius: 8px; padding: 16px; }
+  .result--required { border-top-color: var(--accent); }
+  .result--not-required { border-top-color: var(--ok); }
+  .result--unknown, .result--info { border-top-color: var(--warn); }
+  .result-body { display: grid; gap: 16px; }
+  @media (min-width: 720px) {
+    .result-body.two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  }
+  .result p { margin: 0 0 8px; }
+  .result h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 6px; }
+  .result h2:focus { outline: none; }
+  .result-address {
+    font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); font-weight: 700; margin: 0 0 2px !important;
+  }
+  .phase-line { font-size: 1.0625rem; font-weight: 700; }
+  .status-tag {
+    display: inline-block; font-size: 0.8125rem; font-weight: 700;
+    border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px;
+  }
+  .result--required .status-tag { color: var(--accent-dark); }
+  .result--not-required .status-tag { color: var(--ok); }
+  .result--unknown .status-tag { color: var(--warn); }
+  .small { font-size: 0.875rem; color: var(--muted); }
+
+  /* Links: one compact row each, whole row clickable */
+  .links-heading { font-size: 1rem; margin: 0 0 8px; }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a.link-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--accent-dark); font-weight: 700; text-decoration: none;
+  }
+  a.link-row:hover { background: var(--tint); border-color: var(--accent); }
+  a.link-row .label { text-decoration: underline; text-underline-offset: 3px; }
+  a.link-row .arrow { flex: none; font-size: 1.1rem; }
+  .link-kind { font-weight: 400; font-size: 0.875rem; text-decoration: none; display: inline-block; margin-left: 4px; }
+
+  .restart { margin: 14px 0 0 !important; }
+  .match-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  button.match {
+    font: inherit; width: 100%; text-align: left; min-height: 48px; padding: 10px 14px; cursor: pointer;
+    background: var(--bg); color: var(--accent-dark); font-weight: 700;
+    border: 1px solid var(--muted); border-radius: 6px;
+  }
+  button.match:hover { background: var(--tint); }
+</style>
+</head>
+<body>
+<main class="guide" id="guide">
+  <h1 id="guide-heading"></h1>
+  <div id="guide-start">
+    <p class="intro" id="guide-intro"></p>
+    <form id="guide-form" novalidate>
+      <label class="field-label" for="guide-address" id="guide-label"></label>
+      <p class="field-hint" id="guide-hint"></p>
+      <p class="field-error" id="guide-error" hidden></p>
+      <div class="field-row">
+        <div class="field">
+          <input type="text" id="guide-address" name="address" autocomplete="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false"
+                 aria-controls="guide-suggest" aria-describedby="guide-hint">
+          <ul id="guide-suggest" class="suggest" role="listbox" aria-label="Matching addresses" hidden></ul>
+        </div>
+        <button type="submit" class="btn" id="guide-submit"></button>
+      </div>
+    </form>
+  </div>
+  <div id="guide-result"></div>
+  <div id="guide-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+
+<script src="lookup-core.js"></script>
+<script src="guide-config.js"></script>
+<script src="guide.js"></script>
+<script>
+  (function () {
+    var C = TCGuideConfig.copy;
+    document.getElementById("guide-heading").textContent = C.heading;
+    document.getElementById("guide-intro").textContent = C.intro;
+    document.getElementById("guide-label").textContent = C.fieldLabel;
+    document.getElementById("guide-hint").textContent = C.fieldHint;
+    document.getElementById("guide-submit").textContent = C.submit;
+    var source = window.TCGuideSource ||
+      TCGuide.createStaticSource(TCGuideConfig.dataUrl, TCLookupCore);
+    window.tcGuide = TCGuide.createGuide({
+      root: document.getElementById("guide"),
+      config: TCGuideConfig, core: TCLookupCore, source: source,
+    });
+  })();
+</script>
+</body>
+</html>
