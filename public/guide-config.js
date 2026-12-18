@@ -11,8 +11,8 @@ window.TCGuideConfig = {
 
   destinations: {
     relocation:     { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/customer-service-relocations" },
-    permits:        { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/customer-service-relocations" },
-    assistance:     { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/customer-service-relocations" },
+    permits:        { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/permits" },
+    assistance:     { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/financial-assistance" },
     contact:        { url: "https://tahoecedars-tcpud.hub.arcgis.com/pages/contact-us" },
     signup:         { url: "https://lp.constantcontactpages.com/sl/99xv9G7", external: true },
     communications: { url: null },  // past project communications page: add when available
