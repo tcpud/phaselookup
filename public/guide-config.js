@@ -55,6 +55,30 @@ window.TCGuideConfig = {
     },
   },
 
+  // Timeline message for each phase. "required" shows when relocation is
+  // required; "other" shows for not required and not confirmed. "link" adds
+  // a link after the message (a key in actions). No phase = no message.
+  phaseMessages: {
+    "1": {
+      required: "The new water main in your area is complete, and water service is available from your new meter. You have until October 15, 2027, to relocate and connect to the new meter.",
+      other: "The new water main in your area is complete.",
+    },
+    "2": {
+      required: "Construction is planned to start in May 2027. The relocation deadline has not been set yet. It will likely be in fall 2028.",
+      other: "Construction is planned to start in May 2027.",
+    },
+    "3": {
+      required: "No action is needed right now. We\u2019ll keep you updated as construction gets closer.",
+      other: "No action is needed right now. We\u2019ll keep you updated as construction gets closer.",
+      link: "signup",
+    },
+    "4": {
+      required: "No action is needed right now. We\u2019ll keep you updated as construction gets closer.",
+      other: "No action is needed right now. We\u2019ll keep you updated as construction gets closer.",
+      link: "signup",
+    },
+  },
+
   // Links shown with each result, in order. dest is a key in destinations.
   actions: {
     relocation: { label: "Learn more about the relocation process", dest: "relocation",
