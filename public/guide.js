@@ -233,6 +233,11 @@
       const k = kinds[p.relocationStatus] ||
         { css: "unknown", copy: C.unknown, ids: config.results.unknown, mark: "?" };
       const phase = p.phase ? C.phaseKnown.replace("{phase}", esc(p.phase)) : esc(C.phaseUnknown);
+      const pm = p.phase && config.phaseMessages ? config.phaseMessages[p.phase] : null;
+      const pmText = pm ? (p.relocationStatus === "required" ? pm.required : pm.other) : "";
+      const pmLink = pm && pm.link ? resolveAction(pm.link) : null;
+      const timeline = pmText ? `<p class="timeline">${esc(pmText)}${pmLink ? ` <a href="${esc(pmLink.d.url)}"${
+        inFrame ? ' target="_top"' : ""} class="inline-link">${esc(pmLink.label)}${pmLink.d.external ? " (external site)" : ""}</a>` : ""}</p>` : "";
       const links = cards(k.ids);
       const html = panel(k.css, `
         <div class="result-body${links ? " two-col" : ""}">
@@ -242,6 +247,7 @@
             <p class="status-tag"><span aria-hidden="true">${k.mark}</span> ${esc(k.copy.tag)}</p>
             <p class="phase-line">${phase}</p>
             <p>${esc(k.copy.text)}</p>
+            ${timeline}
           </div>
           ${links ? `<div><h3 class="links-heading">${esc(C.linksHeading)}</h3>${links}</div>` : ""}
         </div>
@@ -320,7 +326,7 @@
     }
 
     function wireResult() {
-      out.querySelectorAll("a.link-row").forEach(a => a.addEventListener("click", followLink));
+      out.querySelectorAll("a.link-row, a.inline-link").forEach(a => a.addEventListener("click", followLink));
       out.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => {
         const act = b.getAttribute("data-act");
         if (act === "retry" && state.retry) state.retry();

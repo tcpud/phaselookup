@@ -111,6 +111,18 @@
   .result--not-required .status-tag { color: var(--ok); }
   .result--unknown .status-tag { color: var(--warn); }
   .small { font-size: 0.875rem; color: var(--muted); }
+  .timeline { border-left: 4px solid var(--accent); padding: 2px 0 2px 12px; }
+  @media (max-width: 719px) {
+    .result { padding: 14px 12px; }
+    .result h2 { font-size: 1.15rem; }
+    .result p { margin-bottom: 6px; }
+    .result-body { gap: 10px; }
+    .links { gap: 6px; }
+    a.link-row { min-height: 44px; padding: 8px 12px; }
+    .links-heading { margin-bottom: 6px; }
+    .restart { margin-top: 10px !important; }
+  }
+  .inline-link { font-weight: 700; }
 
   /* Links: one compact row each, whole row clickable */
   .links-heading { font-size: 1rem; margin: 0 0 8px; }
